@@ -32,10 +32,48 @@ Jeder Static-Hoster funktioniert – Repository verbinden, Root-Verzeichnis als 
 
 ## Vor dem Livegang erledigen
 
-1. **Impressum und Datenschutz ausfüllen.** In beiden Dateien stehen Platzhalter in eckigen Klammern (Anschrift, Hosting-Anbieter, Löschfrist). Für ein Impressum ist in Deutschland eine ladungsfähige Anschrift vorgeschrieben.
-2. **Entscheiden, ob die Telefonnummer öffentlich stehen soll.** Sie steht in `index.html` im Abschnitt `#kontakt` und in beiden Rechtsseiten.
-3. **Optional: Google Fonts lokal einbinden.** Dann werden keine IP-Adressen an Google übertragen und der Abschnitt „Schriftarten" in der Datenschutzerklärung entfällt. Dazu die Schriften Archivo, IBM Plex Sans und IBM Plex Mono herunterladen, unter `assets/fonts/` ablegen, per `@font-face` einbinden und den `<link>` auf fonts.googleapis.com entfernen.
-4. **Optional: LinkedIn / GitHub verlinken**, im Kontaktblock in `index.html`.
+1. **Domain eintragen.** `index.html`, `robots.txt` und `sitemap.xml` enthalten
+   die Platzhalter-Domain `tim-finkler.de`. Solange die nicht stimmt, verweist
+   die Seite Google auf eine fremde Adresse. Ein Befehl ersetzt alle Stellen:
+
+   ```bash
+   grep -rl 'tim-finkler.de' . --exclude-dir=.git \
+     | xargs sed -i 's|tim-finkler\.de|deine-domain.de|g'
+   ```
+
+2. **Impressum und Datenschutz ausfüllen.** In beiden Dateien stehen Platzhalter in eckigen Klammern (Anschrift, Hosting-Anbieter, Löschfrist). Für ein Impressum ist in Deutschland eine ladungsfähige Anschrift vorgeschrieben.
+3. **Entscheiden, ob die Telefonnummer öffentlich stehen soll.** Sie steht in `index.html` im Abschnitt `#kontakt` und in beiden Rechtsseiten.
+4. **Optional: Google Fonts lokal einbinden.** Dann werden keine IP-Adressen an Google übertragen und der Abschnitt „Schriftarten" in der Datenschutzerklärung entfällt. Dazu die Schriften Archivo, IBM Plex Sans und IBM Plex Mono herunterladen, unter `assets/fonts/` ablegen, per `@font-face` einbinden und den `<link>` auf fonts.googleapis.com entfernen.
+5. **Optional: LinkedIn / GitHub verlinken**, im Kontaktblock in `index.html`.
+   Die Profil-Adressen gehören zusätzlich in `sameAs` in den strukturierten
+   Daten – damit verknüpft Google die Profile mit dieser Seite.
+
+## Auffindbarkeit bei Google
+
+Die Seite ist auf die Suche nach dem Namen „Tim Finkler“ ausgelegt, nicht auf
+umkämpfte Begriffe wie „KI-Beratung“. Dafür steckt drin:
+
+| Element | Zweck |
+| --- | --- |
+| `<title>` und Meta-Beschreibung | das, was im Suchergebnis steht |
+| Strukturierte Daten (JSON-LD, Schema.org `Person`) | Google versteht die Seite als Personenprofil: Name, Rolle, Arbeitgeber, Hochschulen, Themen, Sprachen |
+| `canonical` | legt die eine gültige Adresse fest, verhindert Doppelungen mit/ohne `www` |
+| Open Graph und Twitter Cards | Vorschaubild und Text beim Teilen in LinkedIn, WhatsApp, Slack |
+| `robots.txt` und `sitemap.xml` | zeigen Suchmaschinen, was es gibt |
+| eine `<h1>`, saubere `<h2>`-Gliederung, Alternativtexte an allen Bildern | macht den Inhalt maschinenlesbar |
+
+Impressum und Datenschutz stehen bewusst auf `noindex` – sie sollen nicht in
+den Suchergebnissen auftauchen.
+
+Nach dem Livegang: Seite in der
+[Google Search Console](https://search.google.com/search-console) anmelden und
+die Sitemap einreichen. Das ist der schnellste Weg in den Index. Die
+strukturierten Daten lassen sich mit dem
+[Rich Results Test](https://search.google.com/test/rich-results) prüfen.
+
+Die Telefonnummer steht bewusst **nicht** in den strukturierten Daten – das ist
+der Teil, den automatische Scraper zuerst auslesen. Auf der Seite selbst und im
+Impressum steht sie weiterhin.
 
 ## Das freigestellte Porträt
 
