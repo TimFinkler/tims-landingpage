@@ -7,6 +7,8 @@ Kein Build-Schritt, kein Framework: HTML, CSS und ein paar Zeilen JavaScript.
 
 ```
 index.html          Startseite (CSS und JS inline)
+CNAME               die eigene Domain – GitHub Pages liest diese Datei
+.nojekyll           schaltet die Jekyll-Verarbeitung ab, die hier nichts zu tun hat
 impressum.html      Impressum – Platzhalter müssen vor dem Livegang ausgefüllt werden
 datenschutz.html    Datenschutzerklärung – ebenso
 favicon.svg         Monogramm TF
@@ -22,29 +24,63 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-## Veröffentlichen
+## Veröffentlichen (GitHub Pages + Domain bei INWX)
 
-Jeder Static-Hoster funktioniert – Repository verbinden, Root-Verzeichnis als Quelle, fertig:
+Die Domain `tim-finkler.de` ist bereits überall im Code eingetragen – in
+`index.html`, `robots.txt`, `sitemap.xml` und in der Datei `CNAME`, die GitHub
+Pages für eine eigene Domain braucht. Es ist nichts mehr zu ersetzen.
 
-- **GitHub Pages**: Settings → Pages → Branch wählen → Root
-- **Netlify / Vercel / Cloudflare Pages**: Repository importieren, kein Build-Command, Publish-Verzeichnis `/`
-- Eigene Domain anschließend beim Hoster im DNS hinterlegen
+Die Reihenfolge ist wichtig: erst GitHub, dann DNS. GitHub zeigt dir nach
+Schritt 3 genau die Einträge an, die bei INWX hinterlegt werden müssen.
+
+1. **Code nach `main` bringen.** GitHub Pages liefert standardmäßig von `main`,
+   und dort liegt bisher nur der leere erste Commit.
+2. **Pages einschalten.** Repository → Settings → Pages → Source:
+   *Deploy from a branch* → Branch `main`, Ordner `/ (root)` → Save.
+   Nach ein bis zwei Minuten läuft die Seite unter
+   `https://timfinkler.github.io/tims-landingpage/`. Kurz prüfen, ob alles
+   angezeigt wird – alle Pfade im Projekt sind relativ, der Unterordner stört
+   also nicht.
+3. **Eigene Domain eintragen.** Gleiche Seite → *Custom domain* →
+   `tim-finkler.de` → Save. **Jetzt zeigt GitHub die benötigten DNS-Einträge an.
+   Diese Werte verwenden, keine aus einer Anleitung abgeschriebenen.** GitHub
+   ändert seine Adressen gelegentlich, und ein veralteter Eintrag führt zu einer
+   Seite, die einfach nicht lädt.
+4. **DNS bei INWX setzen.** Kundenkonto → Domain `tim-finkler.de` → Nameserver
+   bzw. DNS-Einträge. Anzulegen sind in aller Regel:
+   - mehrere **A-Einträge** für die Domain ohne Präfix (Hostname leer oder `@`),
+     mit den IP-Adressen, die GitHub in Schritt 3 anzeigt
+   - ein **CNAME-Eintrag** für den Hostnamen `www`, der auf
+     `timfinkler.github.io.` zeigt (mit Punkt am Ende)
+
+   Bestehende A-, AAAA- oder CNAME-Einträge für dieselben Hostnamen vorher
+   löschen, sonst widersprechen sie sich.
+5. **Warten und HTTPS anschalten.** Die DNS-Prüfung in den Pages-Einstellungen
+   wird grün, sobald die Einträge sichtbar sind – meist Minuten, im Extremfall
+   24 Stunden. Danach *Enforce HTTPS* anhaken; das Zertifikat stellt GitHub
+   kostenlos aus, das dauert noch einmal bis zu einer Stunde.
+6. **Bei Google anmelden.** [Search Console](https://search.google.com/search-console)
+   → Property `tim-finkler.de` anlegen → Sitemap `sitemap.xml` einreichen.
+
+### Wenn du dir die A-Einträge sparen willst
+
+Alternative: `www.tim-finkler.de` als Hauptadresse nehmen (nur ein
+CNAME-Eintrag, der sich nie ändert) und bei INWX eine Weiterleitung von
+`tim-finkler.de` auf `www` einrichten. Dann in `index.html` die vier Adressen
+unter „DOMAIN EINTRAGEN“, in `robots.txt`, in `sitemap.xml` und in `CNAME`
+jeweils `www.` voranstellen – sonst verweist die Seite Google auf die falsche
+Variante.
+
+### Spätere Änderungen
+
+Jeder Push nach `main` geht automatisch live, meist in unter einer Minute.
 
 ## Vor dem Livegang erledigen
 
-1. **Domain eintragen.** `index.html`, `robots.txt` und `sitemap.xml` enthalten
-   die Platzhalter-Domain `tim-finkler.de`. Solange die nicht stimmt, verweist
-   die Seite Google auf eine fremde Adresse. Ein Befehl ersetzt alle Stellen:
-
-   ```bash
-   grep -rl 'tim-finkler.de' . --exclude-dir=.git \
-     | xargs sed -i 's|tim-finkler\.de|deine-domain.de|g'
-   ```
-
-2. **Impressum und Datenschutz ausfüllen.** In beiden Dateien stehen Platzhalter in eckigen Klammern (Anschrift, Hosting-Anbieter, Löschfrist). Für ein Impressum ist in Deutschland eine ladungsfähige Anschrift vorgeschrieben.
-3. **Entscheiden, ob die Telefonnummer öffentlich stehen soll.** Sie steht in `index.html` im Abschnitt `#kontakt` und in beiden Rechtsseiten.
-4. **Optional: Google Fonts lokal einbinden.** Dann werden keine IP-Adressen an Google übertragen und der Abschnitt „Schriftarten" in der Datenschutzerklärung entfällt. Dazu die Schriften Archivo, IBM Plex Sans und IBM Plex Mono herunterladen, unter `assets/fonts/` ablegen, per `@font-face` einbinden und den `<link>` auf fonts.googleapis.com entfernen.
-5. **Optional: LinkedIn / GitHub verlinken**, im Kontaktblock in `index.html`.
+1. **Impressum und Datenschutz ausfüllen.** In beiden Dateien stehen Platzhalter in eckigen Klammern (Anschrift, Hosting-Anbieter, Löschfrist). Für ein Impressum ist in Deutschland eine ladungsfähige Anschrift vorgeschrieben.
+2. **Entscheiden, ob die Telefonnummer öffentlich stehen soll.** Sie steht in `index.html` im Abschnitt `#kontakt` und in beiden Rechtsseiten.
+3. **Optional: Google Fonts lokal einbinden.** Dann werden keine IP-Adressen an Google übertragen und der Abschnitt „Schriftarten" in der Datenschutzerklärung entfällt. Dazu die Schriften Archivo, IBM Plex Sans und IBM Plex Mono herunterladen, unter `assets/fonts/` ablegen, per `@font-face` einbinden und den `<link>` auf fonts.googleapis.com entfernen.
+4. **Optional: LinkedIn / GitHub verlinken**, im Kontaktblock in `index.html`.
    Die Profil-Adressen gehören zusätzlich in `sameAs` in den strukturierten
    Daten – damit verknüpft Google die Profile mit dieser Seite.
 
