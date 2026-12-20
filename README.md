@@ -47,14 +47,30 @@ Schritt 3 genau die Einträge an, die bei INWX hinterlegt werden müssen.
    ändert seine Adressen gelegentlich, und ein veralteter Eintrag führt zu einer
    Seite, die einfach nicht lädt.
 4. **DNS bei INWX setzen.** Kundenkonto → Domain `tim-finkler.de` → Nameserver
-   bzw. DNS-Einträge. Anzulegen sind in aller Regel:
-   - mehrere **A-Einträge** für die Domain ohne Präfix (Hostname leer oder `@`),
-     mit den IP-Adressen, die GitHub in Schritt 3 anzeigt
-   - ein **CNAME-Eintrag** für den Hostnamen `www`, der auf
-     `timfinkler.github.io.` zeigt (mit Punkt am Ende)
+   bzw. DNS-Einträge. Diese Werte stammen aus GitHubs eigener Dokumentation
+   (Stand Dezember 2026) – im Zweifel dort gegenprüfen:
+
+   | Typ | Hostname | Wert |
+   | --- | --- | --- |
+   | A | leer oder `@` | `185.199.108.153` |
+   | A | leer oder `@` | `185.199.109.153` |
+   | A | leer oder `@` | `185.199.110.153` |
+   | A | leer oder `@` | `185.199.111.153` |
+   | CNAME | `www` | `timfinkler.github.io.` |
+
+   Optional zusätzlich für IPv6, jeweils Typ AAAA auf denselben Hostnamen:
+   `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+   `2606:50c0:8003::153`
+
+   Falls INWX in der Typ-Auswahl **ALIAS** oder **ANAME** anbietet, geht es auch
+   einfacher: ein einziger ALIAS-Eintrag auf dem Hostnamen ohne Präfix, der auf
+   `timfinkler.github.io.` zeigt, ersetzt alle vier A-Einträge – und bleibt
+   gültig, falls GitHub die IP-Adressen irgendwann ändert.
 
    Bestehende A-, AAAA- oder CNAME-Einträge für dieselben Hostnamen vorher
-   löschen, sonst widersprechen sie sich.
+   löschen, sonst widersprechen sie sich. Eine eventuell aktive Weiterleitung
+   oder Parkseite bei INWX ebenfalls abschalten.
+
 5. **Warten und HTTPS anschalten.** Die DNS-Prüfung in den Pages-Einstellungen
    wird grün, sobald die Einträge sichtbar sind – meist Minuten, im Extremfall
    24 Stunden. Danach *Enforce HTTPS* anhaken; das Zertifikat stellt GitHub
