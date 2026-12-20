@@ -15,6 +15,9 @@ favicon.svg         Monogramm TF
 assets/img/         Fotos (optimiert, EXIF-Daten entfernt)
   tim-cutout.webp   freigestelltes Porträt für den Hero-Bereich
   tim-portrait.jpg  Originalfoto, dient als Vorschaubild beim Teilen (og:image)
+  tim-robot-1.jpg   Palettieranlage – große Projektkarte
+  tim-robot-2.jpg   Handbediengerät – Abschnitt „Über mich"
+assets/img/proj/    Platzhaltergrafiken für Projekte ohne Foto (SVG)
 ```
 
 ## Lokal ansehen
@@ -91,6 +94,38 @@ Variante.
 
 Jeder Push nach `main` geht automatisch live, meist in unter einer Minute.
 
+## Projektbilder ersetzen
+
+Vier Projekte haben noch kein echtes Bild und zeigen stattdessen eine abstrakte
+SVG-Grafik aus `assets/img/proj/`. Die Karten tragen deshalb oben links den
+Hinweis **Platzhaltergrafik**.
+
+So wird aus einem Platzhalter ein echtes Bild:
+
+1. Foto oder Screenshot nach `assets/img/` legen, Querformat etwa 16:10.
+2. In `index.html` im Abschnitt `#projekte` den `src` der Karte austauschen,
+   `width`/`height` auf die echten Maße setzen und den `alt`-Text anpassen.
+3. Die Klasse `is-placeholder` am umgebenden `<div class="project-figure">`
+   entfernen – damit verschwindet der Hinweis.
+
+Bei NRW.Genius und der BMDS-Plattform vorher klären, ob Screenshots überhaupt
+nach außen dürfen. Im Zweifel bleibt die abstrakte Grafik stehen; sie behauptet
+bewusst nicht, ein Abbild der echten Oberfläche zu sein.
+
+## Noch auszufüllen
+
+In `index.html` stehen zwei sichtbare Platzhalter im Kupferrahmen (CSS-Klasse
+`todo`). Sie fallen absichtlich auf und müssen raus, bevor der Stand nach `main`
+geht:
+
+| Stelle | Was fehlt |
+| --- | --- |
+| Projektkarte Logolike | ein bis zwei Sätze: was es war, deine Rolle, Ergebnis |
+| Projektkarte Greenwayfoods | dasselbe |
+| Abschnitt „Über mich", Chip Marathon | Jahr und Zeit |
+
+Zum Suchen: `grep -n 'class="todo"' index.html`
+
 ## Vor dem Livegang erledigen
 
 1. **Impressum und Datenschutz ausfüllen.** In beiden Dateien stehen Platzhalter in eckigen Klammern (Anschrift, Hosting-Anbieter, Löschfrist). Für ein Impressum ist in Deutschland eine ladungsfähige Anschrift vorgeschrieben.
@@ -157,6 +192,12 @@ Alles steht direkt in `index.html`. Die Farben, Schriften und Abstände sind obe
 | `--bg`, `--surface`, `--line` | Flächen und Linien |
 
 Die Startseite ist bewusst **nur dunkel** – die Lichtstimmung trägt das Design. Impressum und Datenschutz folgen dagegen der Systemeinstellung.
+
+Ein Hinweis zu den Fotos: Sie liegen unter einem sehr dunklen Hintergrund und
+vertragen deshalb **keine** zusätzliche Abdunklung per `filter: brightness()`.
+Die Verläufe über den Bildern (`.project-media::after`, `.about-figure::after`)
+dunkeln nur dort ab, wo Text darüber oder daneben steht. Wer daran dreht, prüft
+am besten gegen das Originalfoto, ob vom Motiv noch etwas zu sehen ist.
 
 ## Bewegung
 

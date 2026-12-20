@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Abstrakte Grafik: Wegenetz mit Knotenpunkten">
+<defs>
+<linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1517"/><stop offset="1" stop-color="#070D0F"/></linearGradient>
+<linearGradient id="cu4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B07A"/><stop offset="1" stop-color="#E08A52"/></linearGradient>
+<radialGradient id="glow4" cx="55%" cy="50%" r="52%"><stop offset="0" stop-color="#4FC3BC" stop-opacity=".24"/><stop offset="1" stop-color="#4FC3BC" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#bg4)"/>
+<circle cx="660" cy="375" r="340" fill="url(#glow4)"/>
+<g fill="none" stroke="#4FC3BC" stroke-opacity=".45" stroke-width="2">
+<path d="M180 560 Q330 560 400 440 Q470 320 620 320"/>
+<path d="M620 320 Q780 320 850 200"/>
+<path d="M620 320 Q780 320 860 430"/>
+<path d="M400 440 Q430 560 580 580"/>
+</g>
+<g fill="none" stroke="#EAF2F1" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="6 10">
+<path d="M180 200 Q420 230 620 320"/><path d="M1020 560 Q800 600 580 580"/>
+</g>
+<g transform="translate(620 320)">
+<circle r="74" fill="#070D0F" fill-opacity=".8"/>
+<circle r="74" fill="none" stroke="url(#cu4)" stroke-width="3"/>
+<path d="M0 -42 C38 -20 38 22 0 42 C-38 22 -38 -20 0 -42 Z" fill="none" stroke="url(#cu4)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M0 42 V-30" stroke="#F2B07A" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M0 6 L22 -12 M0 -14 L-20 -30 M0 24 L-20 8" stroke="#F2B07A" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g fill="#F2B07A"><circle cx="850" cy="200" r="9"/><circle cx="860" cy="430" r="9"/><circle cx="180" cy="560" r="9"/></g>
+<g fill="#4FC3BC" fill-opacity=".9"><circle cx="400" cy="440" r="7"/><circle cx="580" cy="580" r="7"/></g>
+<g fill="none" stroke="#EAF2F1" stroke-opacity=".30" stroke-width="2">
+<rect x="806" y="156" width="88" height="88" rx="12"/><rect x="816" y="386" width="88" height="88" rx="12"/>
+</g>
+</svg>

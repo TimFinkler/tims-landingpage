@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Abstrakte Grafik: Dokumente fliessen durch einen Verarbeitungsknoten">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0B1517"/><stop offset="1" stop-color="#070D0F"/>
+</linearGradient>
+<linearGradient id="cu" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F2B07A"/><stop offset="1" stop-color="#E08A52"/>
+</linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#E08A52" stop-opacity=".30"/><stop offset="1" stop-color="#E08A52" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#bg)"/>
+<circle cx="600" cy="375" r="330" fill="url(#glow)"/>
+<g stroke="#4FC3BC" stroke-opacity=".55" stroke-width="2" fill="none">
+<path d="M300 215 H520 Q560 215 560 265 V330 Q560 360 600 360"/>
+<path d="M300 375 H600"/>
+<path d="M300 535 H520 Q560 535 560 485 V420 Q560 390 600 390"/>
+</g>
+<g fill="none" stroke="#EAF2F1" stroke-opacity=".40" stroke-width="2">
+<rect x="150" y="160" width="150" height="110" rx="8"/>
+<rect x="150" y="320" width="150" height="110" rx="8"/>
+<rect x="150" y="480" width="150" height="110" rx="8"/>
+</g>
+<g fill="#EAF2F1" fill-opacity=".22">
+<rect x="174" y="188" width="90" height="7" rx="3.5"/><rect x="174" y="208" width="68" height="7" rx="3.5"/><rect x="174" y="228" width="80" height="7" rx="3.5"/>
+<rect x="174" y="348" width="90" height="7" rx="3.5"/><rect x="174" y="368" width="58" height="7" rx="3.5"/><rect x="174" y="388" width="80" height="7" rx="3.5"/>
+<rect x="174" y="508" width="76" height="7" rx="3.5"/><rect x="174" y="528" width="90" height="7" rx="3.5"/><rect x="174" y="548" width="62" height="7" rx="3.5"/>
+</g>
+<g>
+<circle cx="640" cy="375" r="96" fill="none" stroke="url(#cu)" stroke-width="3"/>
+<circle cx="640" cy="375" r="70" fill="none" stroke="#E08A52" stroke-opacity=".40" stroke-width="1.5" stroke-dasharray="4 7"/>
+<circle cx="640" cy="375" r="15" fill="url(#cu)"/>
+</g>
+<g stroke="url(#cu)" stroke-width="2.5" fill="none">
+<path d="M736 375 H900"/>
+</g>
+<g fill="none" stroke="url(#cu)" stroke-width="2.5">
+<rect x="900" y="300" width="150" height="150" rx="14"/>
+</g>
+<g fill="#F2B07A" fill-opacity=".85">
+<rect x="928" y="332" width="94" height="8" rx="4"/><rect x="928" y="356" width="70" height="8" rx="4"/><rect x="928" y="380" width="86" height="8" rx="4"/><rect x="928" y="404" width="52" height="8" rx="4"/>
+</g>
+<g fill="#4FC3BC" fill-opacity=".9">
+<circle cx="560" cy="265" r="5"/><circle cx="560" cy="485" r="5"/><circle cx="300" cy="375" r="5"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Abstrakte Grafik: gestapelte Plattformebenen hinter einem geschlossenen Ring">
+<defs>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1517"/><stop offset="1" stop-color="#070D0F"/></linearGradient>
+<linearGradient id="cu2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B07A"/><stop offset="1" stop-color="#E08A52"/></linearGradient>
+<radialGradient id="glow2" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#4FC3BC" stop-opacity=".22"/><stop offset="1" stop-color="#4FC3BC" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#bg2)"/>
+<circle cx="600" cy="345" r="340" fill="url(#glow2)"/>
+<g fill="none" stroke-width="2.5">
+<path d="M600 170 L930 300 L600 430 L270 300 Z" stroke="url(#cu2)" stroke-opacity=".95"/>
+<path d="M600 290 L930 420 L600 550 L270 420 Z" stroke="#4FC3BC" stroke-opacity=".65"/>
+<path d="M600 400 L930 530 L600 660 L270 530 Z" stroke="#EAF2F1" stroke-opacity=".28"/>
+</g>
+<g stroke="#E08A52" stroke-opacity=".40" stroke-width="1.5">
+<path d="M270 300 V420"/><path d="M930 300 V420"/><path d="M600 430 V550"/>
+<path d="M270 420 V530"/><path d="M930 420 V530"/><path d="M600 550 V660"/>
+</g>
+<g fill="#F2B07A"><circle cx="600" cy="170" r="7"/><circle cx="930" cy="300" r="7"/><circle cx="270" cy="300" r="7"/><circle cx="600" cy="430" r="7"/></g>
+<g fill="#4FC3BC" fill-opacity=".85"><circle cx="930" cy="420" r="6"/><circle cx="270" cy="420" r="6"/><circle cx="600" cy="550" r="6"/></g>
+<g transform="translate(600 300)">
+<circle r="66" fill="#070D0F" fill-opacity=".85"/>
+<circle r="66" fill="none" stroke="url(#cu2)" stroke-width="3"/>
+<path d="M-20 -4 V-20 a20 20 0 0 1 40 0 V-4" fill="none" stroke="url(#cu2)" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="-26" y="-4" width="52" height="40" rx="7" fill="none" stroke="url(#cu2)" stroke-width="3.5"/>
+<circle cy="16" r="4.5" fill="#F2B07A"/>
+</g>
+</svg>
